@@ -21,7 +21,7 @@ if (new URLSearchParams(location.search).has("reset")) {
 }
 
 function say(title, text, code) {
-  const dialog = document.querySelector(".message");
+  const dialog = document.querySelector(".error");
   dialog.querySelector("h2").textContent = title;
   dialog.querySelector("p").textContent = text;
   dialog.querySelector(".code").textContent = code;

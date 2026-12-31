@@ -115,6 +115,7 @@ function drawCats() {
 function layout() {
   drawLights();
   drawCats();
+  placeHiddenCats();
   document.querySelectorAll(".text").forEach(fitText);
 }
 layout();
