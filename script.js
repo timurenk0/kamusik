@@ -48,7 +48,7 @@ cards.forEach((card, i) => {
   const back = el("span", "back");
   const text = el("span", "text");
   text.append(el("span", "", card.text.trim()));
-  back.append(el("span", "month", card.month), text);
+  back.append(el("span", "when", card.month), el("span", "title", card.title), text);
 
   function show(turned) {
     button.classList.toggle("turned", turned);

@@ -54,8 +54,8 @@ header p { margin: 18px 0 0; text-wrap: balance; }
   max-width: 1160px; display: grid; gap: 80px 40px;
   grid-template-columns: repeat(3, 1fr);
 }
-@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .cards { grid-template-columns: minmax(0, 420px); justify-content: center; row-gap: 110px; } }
+@media (max-width: 1160px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .cards { grid-template-columns: minmax(0, 420px); justify-content: center; row-gap: 110px; } }
 
 /* each photo hangs a little differently */
 .cards li { position: relative; perspective: 1100px; transform: rotate(var(--tilt)); transition: transform .3s; }
@@ -91,7 +91,8 @@ header p { margin: 18px 0 0; text-wrap: balance; }
   position: absolute; inset: 0; transform: rotateY(180deg); padding: 18px 18px 14px;
   display: flex; flex-direction: column; background: #fdf6d8;
 }
-.back .month { padding: 0 0 4px; color: #b83246; }
+.when { text-align: center; font-size: 16px; line-height: 1; }
+.title { padding: 2px 0 6px; text-align: center; font: 700 28px/1 Caveat, cursive; color: #b83246; }
 .text {
   flex: 1; min-height: 0; overflow-y: auto; display: flex; text-align: center;
   white-space: pre-line; overflow-wrap: anywhere; line-height: 1.35;
