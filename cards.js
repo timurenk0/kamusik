@@ -81,5 +81,5 @@ const cards = [
 // The secret window that opens after all five hidden cats are found.
 const secret = {
   title: "Секрет",
-  text: `Здесь будет секретное послание.`,
+  text: `Твои близкие всегда помогут тебе найти дорогу`,
 };
