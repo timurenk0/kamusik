@@ -72,7 +72,7 @@ function closeCamera() {
   stream?.getTracks().forEach((track) => track.stop());
   stream = null;
   video.srcObject = null;
-  hint.textContent = "Понадобится камера. Фото никуда не отправляется.";
+  hint.textContent = "Понадобится камера. Дай доступ к камере сайту";
   showStep("start");
 }
 
