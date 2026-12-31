@@ -151,6 +151,31 @@ header p { margin: 18px 0 0; text-wrap: balance; }
   background: none; font-size: 34px; line-height: 1;
 }
 
+/* cookie + camera consent banner */
+.consent {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 50;
+  width: min(560px, calc(100% - 32px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+  padding: 16px 20px; border-radius: 10px;
+  background: #fffef7; color: var(--ink); box-shadow: 0 10px 40px #0b231c;
+}
+.consent[hidden] { display: none; }
+.consent p { margin: 0; flex: 1 1 240px; font-size: 16px; }
+.consent-buttons { display: flex; gap: 10px; margin-left: auto; }
+.consent button { padding: 9px 20px; border: 0; border-radius: 3px; font: inherit; cursor: pointer; }
+.consent-no { background: #e7e3d6; color: var(--ink); }
+.consent-yes { background: var(--gold); color: var(--ink); }
+
+/* the photo from the camera */
+.selfie { text-align: center; margin: 6px auto 0; }
+.selfie[hidden] { display: none; }
+.selfie-caption { margin: 0; font: 700 32px/1.1 Caveat, cursive; color: var(--gold); }
+.selfie img {
+  display: block; max-width: min(360px, calc(100% - 40px)); margin: 8px auto 0;
+  padding: 10px 10px 42px; background: #fff; border-radius: 2px;
+  box-shadow: 0 10px 40px #0b231c; transform: rotate(-2deg);
+}
+
 footer { position: relative; text-align: center; padding: 60px 20px 145px; font: 700 44px/1.1 Caveat, cursive; color: var(--gold); }
 
 @media (prefers-reduced-motion: reduce) {

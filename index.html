@@ -19,6 +19,8 @@
     <p class="timer"></p>
   </header>
 
+  <div class="selfie" hidden></div>
+
   <main>
     <ol class="cards"></ol>
   </main>
@@ -42,10 +44,19 @@
     <form method="dialog"><button>Ладно</button></form>
   </dialog>
 
+  <div class="consent" hidden>
+    <p>🍪 Эта страница использует cookie и может показать твоё фото с камеры — прямо здесь, никуда его не отправляя.</p>
+    <div class="consent-buttons">
+      <button class="consent-no" type="button">Не сейчас</button>
+      <button class="consent-yes" type="button">Разрешить</button>
+    </div>
+  </div>
+
   <script src="cards.js"></script>
   <script src="lock.js"></script>
   <script src="doodles.js"></script>
   <script src="secret.js"></script>
+  <script src="camera.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
