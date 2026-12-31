@@ -18,6 +18,7 @@ const memory = {
 if (new URLSearchParams(location.search).has("reset")) {
   memory.set("tries", 0);
   memory.set("opened", 0);
+  memory.set("cats", 0);
 }
 
 function say(title, text, code) {

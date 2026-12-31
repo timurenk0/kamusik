@@ -1,11 +1,43 @@
-// Five hidden cats. Clicking any of them opens the secret window.
+// Five hidden cats. Finding all five opens the secret window.
+// After that, any cat opens it again. Found cats are remembered in the browser.
 
 const hiddenCats = [];
+const secretWindow = document.querySelector(".secret");
+
+function findCat(i) {
+  // each cat is one bit, so clicking the same cat twice counts once
+  const before = memory.get("cats");
+  const found = before | (1 << i);
+  const all = 31;
+  if (before === all) {
+    secretWindow.showModal();
+    return;
+  }
+  memory.set("cats", found);
+
+  const cat = hiddenCats[i];
+  const count = hiddenCats.filter((_, n) => found & (1 << n)).length;
+  cat.classList.add("found");
+  cat.querySelector(".meow")?.remove();
+  cat.append(el("span", "meow", `Мяу! ${count} из 5`));
+  if (found === all) setTimeout(() => {
+    if (!secretWindow.open) secretWindow.showModal();
+  }, 900);
+}
+
+// A click outside the window closes it too
+secretWindow.addEventListener("click", (event) => {
+  const box = secretWindow.getBoundingClientRect();
+  const inside = event.clientX >= box.left && event.clientX <= box.right &&
+    event.clientY >= box.top && event.clientY <= box.bottom;
+  if (event.target === secretWindow && !inside) secretWindow.close();
+});
 
 function makeHiddenCats() {
   for (let i = 0; i < 5; i++) {
     const cat = el("button", "hidden-cat");
     cat.type = "button";
+    if (memory.get("cats") & (1 << i)) cat.classList.add("found");
     cat.setAttribute("aria-label", "Котик");
     const face = el("span", "face");
     const img = el("img");
@@ -13,7 +45,7 @@ function makeHiddenCats() {
     img.alt = "";
     face.append(img);
     cat.append(face);
-    cat.addEventListener("click", () => document.querySelector(".secret").showModal());
+    cat.addEventListener("click", () => findCat(i));
     document.querySelector(".hidden-cats").append(cat);
     hiddenCats.push(cat);
   }

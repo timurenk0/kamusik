@@ -78,7 +78,7 @@ const cards = [
   },
 ];
 
-// The secret window that opens when Kamilla's cat is clicked.
+// The secret window that opens after all five hidden cats are found.
 const secret = {
   title: "Секрет",
   text: `Здесь будет секретное послание.`,
