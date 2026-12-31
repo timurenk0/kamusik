@@ -53,7 +53,10 @@ cards.forEach((card, i) => {
     front.setAttribute("aria-hidden", turned);
     back.setAttribute("aria-hidden", !turned);
   }
-  button.addEventListener("click", () => show(!button.classList.contains("turned")));
+  button.addEventListener("click", () => {
+    if (button.classList.contains("turned")) show(false);
+    else if (mayOpen(i)) show(true);
+  });
   show(false);
 
   button.append(front, back);

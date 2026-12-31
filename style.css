@@ -101,6 +101,23 @@ header p { margin: 18px 0 0; text-wrap: balance; }
   pointer-events: none;
 }
 
+.timer { font-size: 24px; }
+.timer b { display: inline-block; min-width: 1.15em; font: 700 48px/1.1 Caveat, cursive; color: var(--gold); }
+
+.message {
+  width: 330px; max-width: calc(100% - 40px); padding: 22px 24px 24px; border: 0; border-radius: 3px;
+  background: #fff; color: var(--ink); text-align: center; box-shadow: 0 10px 40px #0b231c;
+}
+.message::backdrop { background: #0b231c99; }
+.message h2 { margin: 0; font: 700 44px/1.1 Caveat, cursive; color: #b83246; }
+.message p { margin: 10px 0 0; }
+.message .code { font-size: 26px; }
+.message .code:empty { display: none; }
+.message button {
+  margin-top: 18px; padding: 8px 28px; border: 0; border-radius: 3px;
+  background: var(--gold); color: var(--ink); font: inherit; cursor: pointer;
+}
+
 footer { position: relative; text-align: center; padding: 50px 20px 60px; font: 700 44px/1.1 Caveat, cursive; color: var(--gold); }
 
 @media (prefers-reduced-motion: reduce) {
