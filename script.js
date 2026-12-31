@@ -25,6 +25,9 @@ cards.forEach((card, i) => {
   item.style.setProperty("--tape", tapes[(i + Math.floor(i / 4)) % 4]);
   item.style.setProperty("--tape-tilt", -tilts[(i + 3) % 12] * 1.5 + "deg");
 
+  // Tinted until opened for the first time
+  item.classList.toggle("unopened", i >= memory.get("opened"));
+
   const button = el("button", "card");
   button.type = "button";
 
@@ -55,7 +58,10 @@ cards.forEach((card, i) => {
   }
   button.addEventListener("click", () => {
     if (button.classList.contains("turned")) show(false);
-    else if (mayOpen(i)) show(true);
+    else if (mayOpen(i)) {
+      item.classList.remove("unopened");
+      show(true);
+    }
   });
   show(false);
 
